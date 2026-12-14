@@ -116,7 +116,7 @@ if __name__ == "__main__":
         data = dict(total=None, own=None, other=None, commits=None, prs=None, repos=None, followers=None, top="")
     else:
         if not TOKEN:
-            sys.exit("Set GH_TOKEN")
+            sys.exit("GH_TOKEN is empty. Add a repository secret named STATS_TOKEN (Settings > Secrets and variables > Actions > Repository secrets).")
         data = collect()
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
