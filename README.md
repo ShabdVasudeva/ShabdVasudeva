@@ -1,27 +1,26 @@
 <div align="center">
- 
+
 <img src="assets/banner.svg" alt="Shabd Vasudeva, founder of APW Labs" width="100%" />
- 
+
 <br />
- 
+
 <a href="https://www.linkedin.com/in/shabdvasudeva/"><img src="https://img.shields.io/badge/LinkedIn-4F378B?style=for-the-badge&logo=linkedin&logoColor=EADDFF" alt="LinkedIn" /></a>
-<a href="https://youtube.com/@AndroidPortWorld"><img src="https://img.shields.io/badge/YouTube-8C1D18?style=for-the-badge&logo=youtube&logoColor=F2B8B5" alt="YouTube" /></a>
 <a href="https://instagram.com/v_shabd_developer"><img src="https://img.shields.io/badge/Instagram-633B48?style=for-the-badge&logo=instagram&logoColor=FFD8E4" alt="Instagram" /></a>
 <a href="https://paypal.me/AndroidPortWorld"><img src="https://img.shields.io/badge/Sponsor-334B4F?style=for-the-badge&logo=paypal&logoColor=A2E3ED" alt="Sponsor" /></a>
- 
+
 </div>
- 
+
 <br />
- 
+
 ## About
- 
-I'm the founder of **APW Labs**, a studio that builds apps and websites for clients. On my own time I take software apart to understand it, which is where the reverse engineering comes from. I work mostly in Kotlin and Rust, and drop down to C++ when I need to.
- 
+
+I'm the founder of **APW Labs**. We build apps and websites for clients, and we contribute to open source too, because we'd rather grow together with the community than alone. On my own time I take software apart to understand it, which is where the reverse engineering comes from. I work mostly in Kotlin and Rust, and drop down to C++ when I need to.
+
 <table>
   <tr>
     <td width="33%" valign="top">
       <b>Android</b><br />
-      Kotlin, Jetpack Compose and Firebase. I also make videos about it on <a href="https://youtube.com/@AndroidPortWorld">YouTube</a>.
+      Native apps with Kotlin, Jetpack Compose and Firebase.
     </td>
     <td width="33%" valign="top">
       <b>Desktop</b><br />
@@ -33,9 +32,9 @@ I'm the founder of **APW Labs**, a studio that builds apps and websites for clie
     </td>
   </tr>
 </table>
- 
+
 ## Stack
- 
+
 <table>
   <tr>
     <td><b>Mobile</b></td>
@@ -54,19 +53,18 @@ I'm the founder of **APW Labs**, a studio that builds apps and websites for clie
     <td><img src="https://skillicons.dev/icons?i=sqlite,mysql,npm,vite,figma,netlify&theme=dark" alt="SQLite, MySQL, npm, Vite, Figma, Netlify" /></td>
   </tr>
 </table>
- 
+
 ## GitHub
- 
+
 <div align="center">
- 
+
 <img src="assets/stats.svg" alt="GitHub stats including stars from org and contributed repositories" width="100%" />
- 
+
 <br />
- 
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=ShabdVasudeva&layout=compact&hide_border=true&bg_color=00000000&title_color=D0BCFF&text_color=CAC4D0">
   <img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ShabdVasudeva&layout=compact&hide_border=true&bg_color=00000000&title_color=6750A4&text_color=49454F">
 </picture>
- 
+
 </div>
- 
