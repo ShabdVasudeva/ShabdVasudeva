@@ -22,8 +22,9 @@ jobs:
       - name: Build stats card
         env:
           GH_LOGIN: ShabdVasudeva
-          # Personal access token with read:user and read:org. Add it as a repo secret named STATS_TOKEN.
-          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+          # Add a personal access token (read:user, read:org) as a repository secret named STATS_TOKEN
+          # for org/contributed stars. Without it, the built-in token is used (fewer repos are visible).
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python scripts/update_stats.py
       - name: Commit changes
         run: |
