@@ -58,6 +58,27 @@ I'm the founder of **APW Labs**. We build apps and websites for clients, and we 
 
 <div align="center">
 
+<table align="center">
+  <tr>
+    <td align="center" valign="middle">
+      <img src="assets/stats-grade.svg" alt="Shabd Vasudeva's GitHub Stats grade card" width="540" />
+    </td>
+    <td align="center" valign="middle">
+      <a href="https://gitranks.com/profile/ShabdVasudeva">
+        <img alt="Global rank" src="https://gitranks.com/badge/user/ShabdVasudeva/rank.svg" />
+      </a>
+      <br />
+      <a href="https://gitranks.com/profile/ShabdVasudeva/country">
+        <img alt="India rank" src="https://gitranks.com/badge/user/ShabdVasudeva/rank.svg?scope=country" />
+      </a>
+      <br /><br />
+      <img src="https://komarev.com/ghpvc/?username=ShabdVasudeva&label=PROFILE+VIEWS&color=4F378B&style=for-the-badge" alt="Profile views" />
+    </td>
+  </tr>
+</table>
+
+<br />
+
 <img src="assets/stats.svg" alt="GitHub stats including stars from org and contributed repositories" width="100%" />
 
 <br />
