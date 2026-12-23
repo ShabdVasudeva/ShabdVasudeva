@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 268" width="600" height="268" role="img" aria-label="Shabd Vasudeva&#x27;s GitHub Stats">
+  <defs>
+    <linearGradient id="gcard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B2930"/><stop offset="1" stop-color="#1C1B1F"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D0BCFF"/><stop offset="1" stop-color="#EFB8C8"/></linearGradient>
+    <radialGradient id="gglow" cx="0.85" cy="0.55" r="0.45"><stop offset="0" stop-color="#6750A4" stop-opacity="0.32"/><stop offset="1" stop-color="#6750A4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="599" height="267" rx="24" fill="url(#gcard)" stroke="#49454F"/>
+    <rect x="0.5" y="0.5" width="599" height="267" rx="24" fill="url(#gglow)"/>
+    <text x="32" y="48" font-size="22" font-weight="700" fill="#D0BCFF">Shabd Vasudeva&#x27;s GitHub Stats</text>
+    <text x="32" y="92" font-size="15" fill="#D0BCFF">★</text><text x="58" y="92" font-size="15" fill="#CAC4D0">Total Stars</text><text x="392" y="92" font-size="15" font-weight="700" text-anchor="end" fill="#D0BCFF">249</text><text x="32" y="122" font-size="15" fill="#D0BCFF">◉</text><text x="58" y="122" font-size="15" fill="#CAC4D0">Total Commits</text><text x="392" y="122" font-size="15" font-weight="700" text-anchor="end" fill="#E6E1E5">380</text><text x="32" y="152" font-size="15" fill="#D0BCFF">!</text><text x="58" y="152" font-size="15" fill="#CAC4D0">Total Issues</text><text x="392" y="152" font-size="15" font-weight="700" text-anchor="end" fill="#E6E1E5">0</text><text x="32" y="182" font-size="15" fill="#D0BCFF">⑂</text><text x="58" y="182" font-size="15" fill="#CAC4D0">Contributed To</text><text x="392" y="182" font-size="15" font-weight="700" text-anchor="end" fill="#E6E1E5">10</text><text x="32" y="212" font-size="15" fill="#D0BCFF">▣</text><text x="58" y="212" font-size="15" fill="#CAC4D0">Work Profile</text><text x="392" y="212" font-size="15" font-weight="700" text-anchor="end" fill="#EFB8C8">APW Labs</text><text x="32" y="242" font-size="15" fill="#D0BCFF">⚑</text><text x="58" y="242" font-size="15" fill="#CAC4D0">Focus</text><text x="392" y="242" font-size="15" font-weight="700" text-anchor="end" fill="#CAC4D0">Systems &amp; AI</text>
+    <line x1="422" y1="68" x2="422" y2="238" stroke="#49454F" stroke-opacity="0.6"/>
+    <circle cx="508" cy="154" r="54" fill="none" stroke="#36343B" stroke-width="11"/>
+    <circle cx="508" cy="154" r="54" fill="none" stroke="url(#ring)" stroke-width="11" stroke-linecap="round"
+      stroke-dasharray="251.1 339.3" transform="rotate(-90 508 154)"/>
+    <text x="508" y="169" font-size="40" font-weight="800" text-anchor="middle" fill="#E6E1E5">A</text>
+  </g>
+</svg>
