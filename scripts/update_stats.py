@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Builds assets/stats.svg with total stars across:
+"""Builds assets/stats.svg and assets/stats-grade.svg with total stars across:
    - repos you own
    - org repos you belong to / collaborate on
    - repos you contributed to (commits, PRs, reviews, issues)
 Each repo is counted once. Needs a token that can read your public profile + orgs.
 Usage: GH_TOKEN=... python scripts/update_stats.py   (add --placeholder to skip the API)
 """
-import datetime, html, json, os, sys, urllib.request
+import datetime, html, json, math, os, sys, urllib.request
 
 LOGIN = os.environ.get("GH_LOGIN", "ShabdVasudeva")
 TOKEN = os.environ.get("GH_TOKEN", "")
 OUT = os.environ.get("OUT", "assets/stats.svg")
+GRADE_OUT = os.environ.get("GRADE_OUT", "assets/stats-grade.svg")
 
 
 def gql(query, variables=None):
@@ -57,18 +58,21 @@ def collect():
     top = max(owned + others, key=lambda r: r["stargazerCount"], default=None)
 
     m = gql(
-        """query($login:String!){user(login:$login){followers{totalCount}
+        """query($login:String!){user(login:$login){name followers{totalCount}
         repositories(ownerAffiliations:[OWNER]){totalCount} pullRequests{totalCount}
-        contributionsCollection{totalCommitContributions}}}""",
+        contributionsCollection{totalCommitContributions totalIssueContributions}}}""",
         {"login": LOGIN},
     )["user"]
     return {
+        "name": m.get("name") or LOGIN,
         "total": own_stars + other_stars,
         "own": own_stars,
         "other": other_stars,
         "commits": m["contributionsCollection"]["totalCommitContributions"],
+        "issues": m["contributionsCollection"]["totalIssueContributions"],
         "prs": m["pullRequests"]["totalCount"],
         "repos": m["repositories"]["totalCount"],
+        "contributed_to": len(others),
         "followers": m["followers"]["totalCount"],
         "top": f'{top["nameWithOwner"]}  ★ {top["stargazerCount"]:,}' if top and top["stargazerCount"] else "",
     }
@@ -78,7 +82,7 @@ def fmt(v):
     return "–" if v is None else f"{v:,}"
 
 
-def render(d):
+def render_stats(d):
     esc = lambda s: html.escape(str(s))
     updated = datetime.date.today().isoformat()
     metric = lambda x, y, val, label: (
@@ -111,14 +115,81 @@ def render(d):
 '''
 
 
+def compute_grade(d):
+    if d.get("total") is None:
+        return "–", 0.0
+    score = (d["total"] or 0) * 4 + (d["commits"] or 0) * 1 + (d["prs"] or 0) * 5 + (d["contributed_to"] or 0) * 20
+    if score >= 10000:
+        return "S", 0.92
+    if score >= 3500:
+        return "A+", 0.84
+    if score >= 1200:
+        return "A", 0.74
+    if score >= 400:
+        return "B+", 0.62
+    return "B", 0.50
+
+
+def render_grade_card(d):
+    esc = lambda s: html.escape(str(s))
+    grade, ratio = compute_grade(d)
+    r = 54
+    circ = 2 * math.pi * r
+    dash = circ * ratio
+    rows = [
+        ("★", "Total Stars", fmt(d.get("total")), "#D0BCFF"),
+        ("◉", "Total Commits", fmt(d.get("commits")), "#E6E1E5"),
+        ("!", "Total Issues", fmt(d.get("issues")), "#E6E1E5"),
+        ("⑂", "Contributed To", fmt(d.get("contributed_to")), "#E6E1E5"),
+        ("▣", "Work Profile", "APW Labs", "#EFB8C8"),
+        ("⚑", "Focus", "Systems & AI", "#CAC4D0"),
+    ]
+    row_svg = []
+    for i, (icon, label, val, color) in enumerate(rows):
+        y = 92 + i * 30
+        row_svg.append(
+            f'<text x="32" y="{y}" font-size="15" fill="#D0BCFF">{esc(icon)}</text>'
+            f'<text x="58" y="{y}" font-size="15" fill="#CAC4D0">{esc(label)}</text>'
+            f'<text x="392" y="{y}" font-size="15" font-weight="700" text-anchor="end" fill="{color}">{esc(val)}</text>'
+        )
+    title = f"{d.get('name') or LOGIN}'s GitHub Stats"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 268" width="600" height="268" role="img" aria-label="{esc(title)}">
+  <defs>
+    <linearGradient id="gcard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B2930"/><stop offset="1" stop-color="#1C1B1F"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D0BCFF"/><stop offset="1" stop-color="#EFB8C8"/></linearGradient>
+    <radialGradient id="gglow" cx="0.85" cy="0.55" r="0.45"><stop offset="0" stop-color="#6750A4" stop-opacity="0.32"/><stop offset="1" stop-color="#6750A4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="599" height="267" rx="24" fill="url(#gcard)" stroke="#49454F"/>
+    <rect x="0.5" y="0.5" width="599" height="267" rx="24" fill="url(#gglow)"/>
+    <text x="32" y="48" font-size="22" font-weight="700" fill="#D0BCFF">{esc(title)}</text>
+    {"".join(row_svg)}
+    <line x1="422" y1="68" x2="422" y2="238" stroke="#49454F" stroke-opacity="0.6"/>
+    <circle cx="508" cy="154" r="{r}" fill="none" stroke="#36343B" stroke-width="11"/>
+    <circle cx="508" cy="154" r="{r}" fill="none" stroke="url(#ring)" stroke-width="11" stroke-linecap="round"
+      stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90 508 154)"/>
+    <text x="508" y="169" font-size="40" font-weight="800" text-anchor="middle" fill="#E6E1E5">{esc(grade)}</text>
+  </g>
+</svg>
+'''
+
+
+def write_file(path, content):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
 if __name__ == "__main__":
     if "--placeholder" in sys.argv:
-        data = dict(total=None, own=None, other=None, commits=None, prs=None, repos=None, followers=None, top="")
+        data = dict(
+            name=LOGIN, total=None, own=None, other=None, commits=None,
+            issues=None, prs=None, repos=None, contributed_to=None, followers=None, top=""
+        )
     else:
         if not TOKEN:
             sys.exit("GH_TOKEN is empty. Add a repository secret named STATS_TOKEN (Settings > Secrets and variables > Actions > Repository secrets).")
         data = collect()
-    os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        f.write(render(data))
-    print("wrote", OUT, data)
+    write_file(OUT, render_stats(data))
+    write_file(GRADE_OUT, render_grade_card(data))
+    print("wrote", OUT, "and", GRADE_OUT, data)
