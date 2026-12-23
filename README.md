@@ -44,21 +44,27 @@ Hey, I'm **Shabd Vasudeva** — founder of **APW Labs** and a B.Tech CSE student
 
 <img src="assets/stats.svg" alt="GitHub stats including stars from owned, org, and contributed repositories" width="100%" />
 
-<br />
-
-<img src="https://streak-stats.demolab.com?user=ShabdVasudeva&hide_border=true&background=1C1B1F&border=49454F&stroke=49454F&ring=D0BCFF&fire=EFB8C8&currStreakLabel=D0BCFF&currStreakNum=E6E1E5&sideNums=E6E1E5&sideLabels=CAC4D0&dates=938F99" alt="GitHub Commit Streak" />
-
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=ShabdVasudeva&layout=compact&hide_border=true&bg_color=00000000&title_color=D0BCFF&text_color=CAC4D0">
-  <img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ShabdVasudeva&layout=compact&hide_border=true&bg_color=00000000&title_color=6750A4&text_color=49454F">
-</picture>
-
 <br /><br />
 
-<a href="https://gitranks.com/profile/ShabdVasudeva"><img alt="Global rank" src="https://gitranks.com/badge/user/ShabdVasudeva/rank.svg" /></a>
-<a href="https://gitranks.com/profile/ShabdVasudeva/country"><img alt="India rank" src="https://gitranks.com/badge/user/ShabdVasudeva/rank.svg?scope=country" /></a>
-<img src="https://komarev.com/ghpvc/?username=ShabdVasudeva&label=PROFILE+VIEWS&color=4F378B&style=for-the-badge" alt="Profile views" />
+<table align="center">
+  <tr>
+    <td align="center" valign="middle">
+      <img src="https://streak-stats.demolab.com?user=ShabdVasudeva&hide_border=false&background=1C1B1F&border=49454F&stroke=49454F&ring=D0BCFF&fire=EFB8C8&currStreakLabel=D0BCFF&currStreakNum=E6E1E5&sideNums=E6E1E5&sideLabels=CAC4D0&dates=938F99&border_radius=16" alt="GitHub Commit Streak" height="185" />
+    </td>
+    <td align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=ShabdVasudeva&layout=compact&hide_border=false&border_color=49454F&border_radius=16&bg_color=1C1B1F&title_color=D0BCFF&text_color=CAC4D0">
+        <img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ShabdVasudeva&layout=compact&hide_border=false&border_color=49454F&border_radius=16&bg_color=1C1B1F&title_color=D0BCFF&text_color=CAC4D0" height="185" />
+      </picture>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+<a href="https://gitranks.com/profile/ShabdVasudeva"><img alt="Global rank" src="https://gitranks.com/badge/user/ShabdVasudeva/rank.svg" height="28" /></a>
+<a href="https://gitranks.com/profile/ShabdVasudeva/country"><img alt="India rank" src="https://gitranks.com/badge/user/ShabdVasudeva/rank.svg?scope=country" height="28" /></a>
+<img src="https://komarev.com/ghpvc/?username=ShabdVasudeva&label=PROFILE+VIEWS&color=4F378B&style=for-the-badge" alt="Profile views" height="28" />
 
 </div>
+
