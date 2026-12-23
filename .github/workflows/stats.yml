@@ -19,15 +19,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build stats card
+      - name: Build stats cards
         env:
           GH_LOGIN: ShabdVasudeva
-          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.STATS_TOKEN != '' && secrets.STATS_TOKEN || github.token }}
         run: python scripts/update_stats.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg
-          git diff --cached --quiet || git commit -m "chore: refresh stats card"
+          git add assets/stats.svg assets/stats-grade.svg
+          git diff --staged --quiet || git commit -m "chore: refresh stats cards"
           git push
